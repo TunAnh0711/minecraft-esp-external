@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.externalesp.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractArrowAccessor",
+    "AttackRangeMixin",
+    "EntityHitboxDebugRendererMixin",
+    "GameRendererMixin",
+    "LocalPlayerMixin",
+    "MinecraftMixin",
+    "MultiPlayerGameModeMixin",
+    "ProjectileUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

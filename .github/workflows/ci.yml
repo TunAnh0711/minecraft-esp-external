@@ -1,0 +1,64 @@
+name: external-esp CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Build overlay
+        run: dotnet build overlay/ExternalEspOverlay.csproj -c Release --nologo
+
+      - name: Overlay self-test (60 assertions)
+        shell: pwsh
+        run: |
+          $exe = "overlay/bin/Release/net10.0-windows/ExternalEspOverlay.exe"
+          $out = & $exe --self-test 2>&1
+          $out | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not ($out -match "ALL 60 PASSED")) { throw "Overlay self-test count changed; update CI and README." }
+
+      - name: Fabric mod 26.3 tests
+        working-directory: fabric-mod
+        run: ./gradlew.bat test --console=plain
+
+      - name: Fabric mod 1.21.11 tests
+        working-directory: fabric-mod-1.21.11
+        run: ./gradlew.bat test --console=plain
+
+      - name: Assert JUnit counts did not regress
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem fabric-mod/build/test-results/test/TEST-*.xml,
+                                 fabric-mod-1.21.11/build/test-results/test/TEST-*.xml
+          $total = 0
+          foreach ($f in $files) {
+            [xml]$x = Get-Content $f.FullName
+            if ([int]$x.testsuite.failures -ne 0 -or [int]$x.testsuite.errors -ne 0) {
+              throw "Failing tests in $($f.Name)"
+            }
+            $total += [int]$x.testsuite.tests
+          }
+          Write-Host "JUnit tests: $total"
+          if ($total -lt 57) { throw "Expected at least 57 JUnit tests across both variants." }
+
+      - name: Mock sender syntax
+        run: python -c "import ast,pathlib; ast.parse(pathlib.Path('mock_sender.py').read_text(encoding='utf-8'))"

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "External ESP shared configuration",
+  "description": "26 camelCase keys written atomically by ExternalEspOverlay.exe and polled asynchronously every 250ms by the Fabric mods. EspConfig.cs is the runtime writer; this file is the canonical documentation and is checked by EspConfigTest in both mod variants.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "espEnabled", "box3d", "showPlayers", "showHostiles", "showPassives", "showItems",
+    "entityFilter", "nametags", "showStorage", "blockEsp", "blockIds", "blockRadius",
+    "trajectories", "autoSwapTool", "autoShield", "blockLabels", "lavaEsp", "hitboxExpand",
+    "hitboxPlayersOnly", "tracers", "showHeldItem", "waypoints",
+    "maxEspDistance", "showHud", "tracerOrigin", "language"
+  ],
+  "properties": {
+    "espEnabled": { "type": "boolean", "default": true, "description": "Master ESP switch (F8)." },
+    "box3d": { "type": "boolean", "default": true, "description": "Draw 8-corner / 12-edge 3D wireframe instead of a flat rect." },
+    "showPlayers": { "type": "boolean", "default": true },
+    "showHostiles": { "type": "boolean", "default": true },
+    "showPassives": { "type": "boolean", "default": true },
+    "showItems": { "type": "boolean", "default": true },
+    "entityFilter": { "type": "string", "default": "", "description": "Comma-separated name/ID substrings; empty shows all." },
+    "nametags": { "type": "boolean", "default": true },
+    "showStorage": { "type": "boolean", "default": true },
+    "blockEsp": { "type": "boolean", "default": true },
+    "blockIds": { "type": "string", "default": "diamond_ore,deepslate_diamond_ore,ancient_debris,spawner,emerald_ore", "description": "Comma-separated block IDs, optionally extended with Extra block IDs." },
+    "blockRadius": { "type": "integer", "minimum": 16, "maximum": 96, "default": 48 },
+    "trajectories": { "type": "boolean", "default": true },
+    "autoSwapTool": { "type": "boolean", "default": false },
+    "autoShield": { "type": "boolean", "default": false, "description": "Automatically raise a shield from offhand/hotbar against incoming threats and restore the previous slot afterwards." },
+    "blockLabels": { "type": "boolean", "default": true, "description": "Show block/lava name labels; frames stay visible when false." },
+    "lavaEsp": { "type": "boolean", "default": false },
+    "hitboxExpand": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.0, "description": "Client-side hit-test margin, rounded to 2 decimals." },
+    "hitboxPlayersOnly": { "type": "boolean", "default": true },
+    "tracers": { "type": "boolean", "default": false },
+    "showHeldItem": { "type": "boolean", "default": true },
+    "waypoints": { "type": "string", "default": "", "description": "';' or newline separated 'Label:x,y,z[:#RRGGBB]' entries." },
+    "maxEspDistance": { "type": "integer", "minimum": 16, "maximum": 512, "default": 128, "description": "Maximum entity/storage ESP render distance in blocks." },
+    "showHud": { "type": "boolean", "default": true, "description": "Show compact stream-proof status HUD pill (FPS, item count, active modules)." },
+    "tracerOrigin": { "type": "string", "enum": ["bottom", "center"], "default": "bottom", "description": "Tracer snapline start anchor: bottom-center or screen center." },
+    "language": { "type": "string", "enum": ["vi", "en"], "default": "vi", "description": "Director Menu language. Overlay-only: the Fabric mods do not read this key." }
+  }
+}

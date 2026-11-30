@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "external-esp-bridge",
+  "version": "${version}",
+  "name": "External ESP Bridge",
+  "description": "Streams projected entity and storage bounding boxes over localhost UDP for an external overlay.",
+  "authors": [
+    "external-esp"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "external-esp-bridge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

@@ -1,0 +1,25 @@
+# C# / .NET
+overlay/bin/
+overlay/obj/
+*.user
+*.suo
+.vs/
+
+# Gradle / Java
+fabric-mod/build/
+fabric-mod/.gradle/
+fabric-mod-1.21.11/build/
+fabric-mod-1.21.11/.gradle/
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime artifacts
+logs/
+*.log
+.external-esp-config.json
+*.tmp
