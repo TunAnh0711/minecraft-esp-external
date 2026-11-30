@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "External ESP shared configuration",
-  "description": "26 camelCase keys written atomically by ExternalEspOverlay.exe and polled asynchronously every 250ms by the Fabric mods. EspConfig.cs is the runtime writer; this file is the canonical documentation and is checked by EspConfigTest in both mod variants.",
+  "description": "26 camelCase keys written atomically by ExternalEspOverlay.exe and polled asynchronously every 250ms by the Fabric mod (MC 26.3). EspConfig.cs is the runtime writer; this file is the canonical documentation and is checked by EspConfigTest.",
   "type": "object",
   "additionalProperties": false,
   "required": [

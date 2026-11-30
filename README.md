@@ -4,7 +4,7 @@
 
 **Overlay ESP chạy độc lập ngoài tiến trình Minecraft — hoàn toàn vô hình trước OBS & Stream**
 
-[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3%20%7C%201.21.11-52A535?style=for-the-badge&logo=minecraft&logoColor=white)](https://fabricmc.net/)
+[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-52A535?style=for-the-badge&logo=minecraft&logoColor=white)](https://fabricmc.net/)
 [![Fabric Mod](https://img.shields.io/badge/Loader-Fabric-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
 [![.NET 10 Windows](https://img.shields.io/badge/Overlay-.NET%2010%20Win32-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Stream Proof](https://img.shields.io/badge/OBS-WDA__EXCLUDEFROMCAPTURE-00C853?style=for-the-badge)](#chống-lộ-stream-fail-closed)
@@ -86,7 +86,6 @@ Thay vì vẽ trực tiếp lên khung hình OpenGL/Vulkan của Minecraft (dễ
 - **Hệ điều hành:** Windows 10 (build 2004+) hoặc Windows 11.
 - **Overlay:** [.NET 10 SDK / Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows).
 - **Minecraft 26.3:** Java **25+**, Fabric Loader **`>= 0.19.5`**.
-- **Minecraft 1.21.11:** Java **21+**, Fabric Loader **`>= 0.16.14`**.
 
 ### 1. Build từ mã nguồn
 ```powershell
@@ -96,16 +95,13 @@ dotnet build overlay/ExternalEspOverlay.csproj -c Release
 # 2. Build Fabric Mod cho Minecraft 26.3
 cd fabric-mod
 .\gradlew.bat build
-
-# (Tùy chọn) Build Fabric Mod cho Minecraft 1.21.11
-cd ..\fabric-mod-1.21.11
-.\gradlew.bat build
 ```
 
 ### 2. Cài mod & chạy Overlay
-1. Copy đúng file `.jar` vào thư mục `.minecraft/mods/` của instance tương ứng (không cài nhầm giữa 26.3 và 1.21.11):
-   - **MC 26.3:** `fabric-mod/build/libs/external-esp-bridge-26.3-1.2.0.jar`
-   - **MC 1.21.11:** `fabric-mod-1.21.11/build/libs/external-esp-bridge-1.21.11-1.2.0.jar`
+1. Copy file `.jar` vào thư mục `.minecraft/mods/` của instance **Minecraft 26.3**:
+   ```text
+   fabric-mod/build/libs/external-esp-bridge-26.3-1.2.0.jar
+   ```
 2. Chạy Overlay:
    ```powershell
    .\overlay\bin\Release\net10.0-windows\ExternalEspOverlay.exe
@@ -134,9 +130,6 @@ Click vào cửa sổ demo để xem trực tiếp overlay vẽ đè lên cửa 
 
 # JUnit tests cho Minecraft 26.3 (31 tests)
 cd fabric-mod && .\gradlew.bat test
-
-# JUnit tests cho Minecraft 1.21.11 (26 tests)
-cd ..\fabric-mod-1.21.11 && .\gradlew.bat test
 ```
 
 ---
@@ -154,7 +147,6 @@ cd ..\fabric-mod-1.21.11 && .\gradlew.bat test
 ```text
 minecraft-esp-external/
 ├── fabric-mod/              # Fabric mod cho Minecraft 26.3 (Java 25, bản đầy đủ v2.3)
-├── fabric-mod-1.21.11/      # Fabric mod cho Minecraft 1.21.11 (Java 21)
 ├── overlay/                 # Ứng dụng Win32/.NET 10 External Overlay & Director Menu (F9)
 ├── mock_sender.py           # Công cụ giả lập UDP v2 để test overlay không cần mở Minecraft
 ├── PROTOCOL.md              # Đặc tả giao thức UDP v2 & giới hạn gói tin 60KB

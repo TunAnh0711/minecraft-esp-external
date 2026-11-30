@@ -8,8 +8,6 @@ overlay/obj/
 # Gradle / Java
 fabric-mod/build/
 fabric-mod/.gradle/
-fabric-mod-1.21.11/build/
-fabric-mod-1.21.11/.gradle/
 *.class
 *.jar
 !**/gradle/wrapper/gradle-wrapper.jar

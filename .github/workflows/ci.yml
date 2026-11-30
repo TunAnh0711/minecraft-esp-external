@@ -40,15 +40,10 @@ jobs:
         working-directory: fabric-mod
         run: ./gradlew.bat test --console=plain
 
-      - name: Fabric mod 1.21.11 tests
-        working-directory: fabric-mod-1.21.11
-        run: ./gradlew.bat test --console=plain
-
       - name: Assert JUnit counts did not regress
         shell: pwsh
         run: |
-          $files = Get-ChildItem fabric-mod/build/test-results/test/TEST-*.xml,
-                                 fabric-mod-1.21.11/build/test-results/test/TEST-*.xml
+          $files = Get-ChildItem fabric-mod/build/test-results/test/TEST-*.xml
           $total = 0
           foreach ($f in $files) {
             [xml]$x = Get-Content $f.FullName
@@ -58,7 +53,7 @@ jobs:
             $total += [int]$x.testsuite.tests
           }
           Write-Host "JUnit tests: $total"
-          if ($total -lt 57) { throw "Expected at least 57 JUnit tests across both variants." }
+          if ($total -lt 31) { throw "Expected at least 31 JUnit tests for MC 26.3." }
 
       - name: Mock sender syntax
         run: python -c "import ast,pathlib; ast.parse(pathlib.Path('mock_sender.py').read_text(encoding='utf-8'))"
