@@ -602,7 +602,7 @@ internal sealed class SettingsForm : Form
         _grpHitbox = MakeSection("", x, y, w, 112);
         _chkHitbox = MakeCheck("", 12, 22);
         _chkHitbox.CheckedChanged += OnHitboxToggle;
-        _numHitbox = new NumericUpDown
+        _numHitbox = new HitboxNumericUpDown
         {
             Location = new Point(204, 20),
             Size = new Size(72, 23),
@@ -955,4 +955,63 @@ internal sealed class SettingsForm : Form
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool GetWindowDisplayAffinity(IntPtr hWnd, out uint dwAffinity);
+
+    private sealed class HitboxNumericUpDown : NumericUpDown
+    {
+        private bool _validating;
+
+        [System.Diagnostics.CodeAnalysis.AllowNull]
+        public override string Text
+        {
+            get => base.Text;
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    string normalized = value.Trim().Replace(',', '.');
+                    if (decimal.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal val))
+                    {
+                        decimal clamped = Math.Clamp(val, Minimum, Maximum);
+                        UserEdit = false;
+                        Value = clamped;
+                        base.Text = Value.ToString("0.00", CultureInfo.InvariantCulture);
+                        return;
+                    }
+                }
+                base.Text = value;
+            }
+        }
+
+        protected override void ValidateEditText()
+        {
+            if (_validating) return;
+            _validating = true;
+            try
+            {
+                UserEdit = false;
+                string raw = Text;
+                if (!string.IsNullOrWhiteSpace(raw))
+                {
+                    string normalized = raw.Trim().Replace(',', '.');
+                    if (decimal.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal val))
+                    {
+                        decimal clamped = Math.Clamp(val, Minimum, Maximum);
+                        Value = clamped;
+                        base.Text = Value.ToString("0.00", CultureInfo.InvariantCulture);
+                        return;
+                    }
+                }
+                base.ValidateEditText();
+            }
+            finally
+            {
+                _validating = false;
+            }
+        }
+
+        protected override void UpdateEditText()
+        {
+            base.Text = Value.ToString("0.00", CultureInfo.InvariantCulture);
+        }
+    }
 }

@@ -168,7 +168,11 @@ internal static class Program
         }
 
         if (selfTest)
-            return RunSelfTest();
+        {
+            int code = RunSelfTest();
+            Environment.Exit(code);
+            return code;
+        }
 
         s_config = EspConfig.LoadOrCreate(s_configPath);
         // Rewrite once on boot so newly added keys are materialised for the Fabric mod reader.
@@ -2275,10 +2279,19 @@ internal static class Program
                 Assert(hitboxNum is not null, "Director Menu exposes 2-decimal hitbox NumericUpDown");
                 if (hitboxNum is not null)
                 {
-                    hitboxNum.Text = "0,65";
-                    menu.CommitPendingHitboxText();
-                    Assert(Math.Abs((float)hitboxNum.Value - 0.65f) < 1e-4f && Math.Abs(syncCfg.HitboxExpand - 0.65f) < 1e-4f,
-                        "Pending comma hitbox value commits cleanly without reverting");
+                    var prevCulture = Thread.CurrentThread.CurrentCulture;
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                    try
+                    {
+                        hitboxNum.Text = "0,65";
+                        menu.CommitPendingHitboxText();
+                        Assert(Math.Abs((float)hitboxNum.Value - 0.65f) < 1e-4f && Math.Abs(syncCfg.HitboxExpand - 0.65f) < 1e-4f,
+                            "Pending comma hitbox value commits cleanly without reverting");
+                    }
+                    finally
+                    {
+                        Thread.CurrentThread.CurrentCulture = prevCulture;
+                    }
                 }
                 hitbox.Checked = false;
                 Assert(Math.Abs(syncCfg.HitboxExpand) < 1e-4f, "Hitbox toggle off resets expansion to 0");
